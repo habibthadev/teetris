@@ -1,0 +1,57 @@
+@use './breakpoints' as bp;
+@use './_variables';
+@use './_reset';
+@use './_typography';
+@use './_animations';
+
+html {
+  scroll-behavior: smooth;
+}
+
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: var(--space-2);
+  z-index: var(--z-toast);
+  padding: var(--space-2) var(--space-4);
+  background-color: var(--color-accent);
+  color: var(--color-accent-text);
+  font-size: var(--text-sm);
+  font-weight: var(--font-bold);
+  text-decoration: none;
+  transition: top 0.15s ease;
+
+  &:focus {
+    top: var(--space-2);
+  }
+}
+
+#main-content {
+  scroll-margin-top: 60px;
+  outline: none;
+}
+
+.layout-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.page-transition {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  animation: slideUpFadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    animation-delay: 0s !important;
+    animation-duration: 0s !important;
+  }
+}
+

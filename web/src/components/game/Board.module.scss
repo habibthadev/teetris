@@ -1,0 +1,62 @@
+@use '../../styles/breakpoints' as bp;
+
+.board {
+  display: grid;
+  grid-template-rows: repeat(20, 1fr);
+  background-color: var(--color-bg);
+  border: 2px solid var(--color-border-strong);
+  flex-shrink: 0;
+
+  @media (max-width: calc(bp.$bp-md - 1px)) {
+    --bw: max(140px, min(calc(100vw - 80px), calc((100svh - 308px) / 2), 240px));
+    width: var(--bw);
+    height: calc(var(--bw) * 2);
+  }
+
+  @media (min-width: bp.$bp-md) {
+    width: 300px;
+    height: 600px;
+  }
+}
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+
+  &.clearing {
+    animation: clearRow 0.18s ease-in forwards;
+  }
+}
+
+.cell {
+  aspect-ratio: 1;
+}
+
+.empty {
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+}
+
+.filled {
+  transition: none;
+}
+
+.ghost {
+  opacity: 0.25;
+}
+
+@keyframes clearRow {
+  0% {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+  60% {
+    opacity: 1;
+    transform: scaleX(1.04) scaleY(1.1);
+    filter: brightness(1.5);
+  }
+  100% {
+    opacity: 0;
+    transform: scaleY(0);
+  }
+}

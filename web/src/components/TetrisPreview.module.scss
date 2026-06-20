@@ -1,0 +1,18 @@
+.board {
+  display: grid;
+  gap: 1px;
+  border: 2px solid var(--color-border-strong);
+  overflow: hidden;
+}
+
+.cell {
+  width: 100%;
+  aspect-ratio: 1;
+}
+
+.empty {
+  background-color: #111111;
+}
+
+.filled {
+}

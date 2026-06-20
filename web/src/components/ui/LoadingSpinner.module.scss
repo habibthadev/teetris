@@ -1,0 +1,37 @@
+.container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sm .ring {
+  width: 16px;
+  height: 16px;
+  border-width: 2px;
+}
+
+.md .ring {
+  width: 24px;
+  height: 24px;
+  border-width: 2px;
+}
+
+.lg .ring {
+  width: 40px;
+  height: 40px;
+  border-width: 3px;
+}
+
+.ring {
+  border-style: solid;
+  border-color: var(--color-border-strong);
+  border-top-color: var(--color-text);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

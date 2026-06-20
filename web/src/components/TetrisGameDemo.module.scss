@@ -1,0 +1,119 @@
+@use '../styles/breakpoints' as bp;
+
+.shell {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+
+  @media (max-width: calc(bp.$bp-lg - 1px)) {
+    gap: 12px;
+  }
+}
+
+.panelLeft,
+.panelRight {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 60px;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.statLabel {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.statValue {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  font-weight: 700;
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.boardWrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  grid-template-rows: repeat(20, 1fr);
+  width: 220px;
+  height: 440px;
+  border: 2px solid rgba(255, 255, 255, 0.32);
+  overflow: hidden;
+  gap: 1px;
+  background-color: #000000;
+
+  @media (max-width: calc(bp.$bp-lg - 1px)) {
+    width: 160px;
+    height: 320px;
+  }
+}
+
+.cell {
+  width: 100%;
+  height: 100%;
+}
+
+.empty {
+  background-color: #000000;
+}
+
+.filled {
+}
+
+.indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.indicatorDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--color-accent);
+}
+
+.nextSection {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.nextBoard {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  width: 54px;
+}
+
+.nextCell {
+  aspect-ratio: 1;
+}
+
+.nextFilled {
+  background-color: var(--piece-color);
+}
+
+.nextEmpty {
+  background-color: transparent;
+}
